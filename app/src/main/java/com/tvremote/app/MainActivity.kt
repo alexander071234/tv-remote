@@ -106,7 +106,7 @@ class MainActivity : AppCompatActivity(), AdbClient.Listener {
         // Quick App Launchers
         findViewById<MaterialButton>(R.id.btnAppYoutube).setOnClickListener {
             vibrate(it)
-            adbClient.launchApp("com.google.android.youtube.tv")
+            adbClient.launchApp("com.coupang.mobile.play")
         }
         findViewById<MaterialButton>(R.id.btnAppSmartTube).setOnClickListener {
             vibrate(it)

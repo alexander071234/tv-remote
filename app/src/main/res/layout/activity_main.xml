@@ -130,14 +130,12 @@
                 android:id="@+id/btnPower"
                 style="@style/RemoteUtilityButton"
                 android:layout_width="0dp"
-                android:layout_height="64dp"
-                android:layout_marginEnd="5dp"
+                android:layout_height="50dp"
+                android:layout_marginEnd="4dp"
                 android:layout_weight="1"
-                android:backgroundTint="@color/accent_red_bg"
                 android:text="전원"
                 android:textColor="@color/accent_red_text"
-                app:icon="@drawable/ic_power"
-                app:iconTint="@color/accent_red_text"
+                app:backgroundTint="@color/accent_red_bg"
                 app:rippleColor="@color/ripple_red"
                 app:strokeColor="@color/accent_red_border"
                 app:strokeWidth="1dp" />
@@ -146,31 +144,29 @@
                 android:id="@+id/btnInput"
                 style="@style/RemoteUtilityButton"
                 android:layout_width="0dp"
-                android:layout_height="64dp"
-                android:layout_marginHorizontal="5dp"
+                android:layout_height="50dp"
+                android:layout_marginHorizontal="4dp"
                 android:layout_weight="1"
                 android:text="외부입력"
-                app:icon="@drawable/ic_input" />
+                android:textSize="11.5sp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnMute"
                 style="@style/RemoteUtilityButton"
                 android:layout_width="0dp"
-                android:layout_height="64dp"
-                android:layout_marginHorizontal="5dp"
+                android:layout_height="50dp"
+                android:layout_marginHorizontal="4dp"
                 android:layout_weight="1"
-                android:text="음소거"
-                app:icon="@drawable/ic_volume_off" />
+                android:text="음소거" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSettings"
                 style="@style/RemoteUtilityButton"
                 android:layout_width="0dp"
-                android:layout_height="64dp"
-                android:layout_marginStart="5dp"
+                android:layout_height="50dp"
+                android:layout_marginStart="4dp"
                 android:layout_weight="1"
-                android:text="설정"
-                app:icon="@drawable/ic_settings" />
+                android:text="설정" />
         </LinearLayout>
 
         <!-- Circular D-Pad -->
@@ -405,14 +401,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="62dp"
                     android:includeFontPadding="false"
-                    android:paddingVertical="6dp"
                     android:text="재생 / 정지"
-                    android:textSize="12sp"
-                    app:icon="@drawable/ic_play_pause"
-                    app:iconGravity="textTop"
-                    app:iconPadding="4dp"
-                    app:iconSize="22dp"
-                    app:iconTint="@color/icon_primary" />
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -574,8 +565,11 @@
                 android:layout_marginEnd="5dp"
                 android:layout_weight="1"
                 android:backgroundTint="@color/bg_card"
-                android:text="YouTube"
-                android:textColor="@color/brand_youtube"
+                android:maxLines="1"
+                android:paddingHorizontal="2dp"
+                android:singleLine="true"
+                android:text="쿠팡플레이"
+                android:textColor="@color/brand_coupang"
                 android:textSize="12sp"
                 android:textStyle="bold"
                 app:cornerRadius="14dp"

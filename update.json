@@ -1,5 +1,5 @@
 {
-  "versionName": "1.0.2",
-  "apkUrl": "TVRemote-v1.0.2.apk",
-  "notes": "다크 슬레이트 UI/UX 리디자인, Material 벡터 아이콘 적용, GitHub Releases 자동 업데이트 확인"
+  "versionName": "1.0.3",
+  "apkUrl": "TVRemote-v1.0.3.apk",
+  "notes": "쿠팡플레이 단축키 교체, 상단 4버튼 텍스트 전용 및 모양/1줄 정렬 개선, 재생/정지 텍스트 전용"
 }
