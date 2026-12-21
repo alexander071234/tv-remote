@@ -1,0 +1,12 @@
+*.iml
+.gradle/
+local.properties
+.idea/
+.DS_Store
+build/
+app/build/
+helper/out/
+*.jks
+*.keystore
+*.apk
+TVRemote-*.txt
