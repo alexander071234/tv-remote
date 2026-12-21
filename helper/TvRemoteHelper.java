@@ -10,6 +10,30 @@ import java.io.InputStreamReader;
 import java.lang.reflect.Method;
 
 public class TvRemoteHelper {
+    private static void injectKey(InputManager im, Method inject, int action, long downTime, long eventTime, int code, int repeat, int flags) throws Exception {
+        KeyEvent ev = new KeyEvent(
+                downTime, eventTime, action, code, repeat,
+                0, KeyCharacterMap.VIRTUAL_KEYBOARD, 0, flags,
+                InputDevice.SOURCE_KEYBOARD
+        );
+        inject.invoke(im, ev, 0);
+    }
+
+    private static void tapKey(InputManager im, Method inject, int code) throws Exception {
+        long now = SystemClock.uptimeMillis();
+        injectKey(im, inject, KeyEvent.ACTION_DOWN, now, now, code, 0, 0);
+        injectKey(im, inject, KeyEvent.ACTION_UP, now, now, code, 0, 0);
+    }
+
+    private static void longPressKey(InputManager im, Method inject, int code) throws Exception {
+        long downTime = SystemClock.uptimeMillis();
+        injectKey(im, inject, KeyEvent.ACTION_DOWN, downTime, downTime, code, 0, 0);
+        Thread.sleep(650);
+        injectKey(im, inject, KeyEvent.ACTION_DOWN, downTime, SystemClock.uptimeMillis(), code, 1, KeyEvent.FLAG_LONG_PRESS);
+        Thread.sleep(150);
+        injectKey(im, inject, KeyEvent.ACTION_UP, downTime, SystemClock.uptimeMillis(), code, 0, 0);
+    }
+
     public static void main(String[] args) throws Exception {
         Method getInstance = InputManager.class.getMethod("getInstance");
         InputManager im = (InputManager) getInstance.invoke(null);
@@ -26,56 +50,29 @@ public class TvRemoteHelper {
 
             if (line.startsWith("K ")) {
                 try {
-                    int code = Integer.parseInt(line.substring(2).trim());
-                    long now = SystemClock.uptimeMillis();
-                    KeyEvent down = new KeyEvent(
-                            now, now, KeyEvent.ACTION_DOWN, code, 0,
-                            0, KeyCharacterMap.VIRTUAL_KEYBOARD, 0, 0,
-                            InputDevice.SOURCE_KEYBOARD
-                    );
-                    KeyEvent up = new KeyEvent(
-                            now, now, KeyEvent.ACTION_UP, code, 0,
-                            0, KeyCharacterMap.VIRTUAL_KEYBOARD, 0, 0,
-                            InputDevice.SOURCE_KEYBOARD
-                    );
-                    injectInputEvent.invoke(im, down, 0);
-                    injectInputEvent.invoke(im, up, 0);
+                    tapKey(im, injectInputEvent, Integer.parseInt(line.substring(2).trim()));
                 } catch (Throwable t) {
                     System.err.println("ERR_KEY:" + t.getMessage());
                 }
             } else if (line.startsWith("L ")) {
                 try {
-                    int code = Integer.parseInt(line.substring(2).trim());
-                    long downTime = SystemClock.uptimeMillis();
-                    KeyEvent down = new KeyEvent(
-                            downTime, downTime, KeyEvent.ACTION_DOWN, code, 0,
-                            0, KeyCharacterMap.VIRTUAL_KEYBOARD, 0, 0,
-                            InputDevice.SOURCE_KEYBOARD
-                    );
-                    injectInputEvent.invoke(im, down, 0);
-                    Thread.sleep(600);
-                    long repeatTime = SystemClock.uptimeMillis();
-                    KeyEvent longDown = new KeyEvent(
-                            downTime, repeatTime, KeyEvent.ACTION_DOWN, code, 1,
-                            0, KeyCharacterMap.VIRTUAL_KEYBOARD, 0, KeyEvent.FLAG_LONG_PRESS,
-                            InputDevice.SOURCE_KEYBOARD
-                    );
-                    injectInputEvent.invoke(im, longDown, 0);
-                    Thread.sleep(150);
-                    long upTime = SystemClock.uptimeMillis();
-                    KeyEvent up = new KeyEvent(
-                            downTime, upTime, KeyEvent.ACTION_UP, code, 0,
-                            0, KeyCharacterMap.VIRTUAL_KEYBOARD, 0, 0,
-                            InputDevice.SOURCE_KEYBOARD
-                    );
-                    injectInputEvent.invoke(im, up, 0);
+                    longPressKey(im, injectInputEvent, Integer.parseInt(line.substring(2).trim()));
                 } catch (Throwable t) {
                     System.err.println("ERR_LONG:" + t.getMessage());
                 }
-            } else if (line.startsWith("X ")) {
-                String cmd = line.substring(2);
+            } else if (line.equals("POWEROFF")) {
                 try {
-                    Runtime.getRuntime().exec(new String[]{"sh", "-c", cmd});
+                    // Long-press POWER (26) to open native TV shutdown dialog,
+                    // wait for dialog to finish animating & gain focus, then press OK (23).
+                    longPressKey(im, injectInputEvent, 26);
+                    Thread.sleep(1500);
+                    tapKey(im, injectInputEvent, 23);
+                } catch (Throwable t) {
+                    System.err.println("ERR_POWEROFF:" + t.getMessage());
+                }
+            } else if (line.startsWith("X ")) {
+                try {
+                    Runtime.getRuntime().exec(new String[]{"sh", "-c", line.substring(2)});
                 } catch (Throwable t) {
                     System.err.println("ERR_EXEC:" + t.getMessage());
                 }

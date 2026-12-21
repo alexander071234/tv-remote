@@ -1,5 +1,5 @@
 {
-  "versionName": "1.0.4",
-  "apkUrl": "TVRemote-v1.0.4.apk",
-  "notes": "전원 버튼 완전 종료 시 재부팅되는 현상 수정 (TV 공식 종료 팝업 L 26 → 자동 확인 K 23)"
+  "versionName": "1.0.5",
+  "apkUrl": "TVRemote-v1.0.5.apk",
+  "notes": "SD 리모컨 앱 아이콘 적용 및 전원 자동 확인 타이밍 개선(POWEROFF: 팝업 후 1.5초 뒤 자동 OK)"
 }

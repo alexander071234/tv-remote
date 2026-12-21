@@ -213,17 +213,8 @@ class AdbClient(private val context: Context) {
 
     fun shutdownTv() {
         if (!isConnected()) return
-        // Trigger TV's native shutdown dialog (long-press POWER), then confirm OK.
-        // Avoids MediaTek/Changhong firmware reboot bug with `svc power shutdown`.
-        commandQueue.offer("L 26")
-        Thread({
-            try {
-                Thread.sleep(1300)
-                if (isConnected()) {
-                    commandQueue.offer("K 23")
-                }
-            } catch (_: InterruptedException) {}
-        }, "ShutdownConfirm").start()
+        // Runs directly inside TvRemoteHelper: long-press POWER (26), wait 1.5s, then tap OK (23).
+        commandQueue.offer("POWEROFF")
     }
 
     fun sendText(text: String) {
