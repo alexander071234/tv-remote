@@ -26,7 +26,9 @@ class MainActivity : AppCompatActivity(), AdbClient.Listener {
     private lateinit var adbClient: AdbClient
     private lateinit var statusDot: View
     private lateinit var tvIpLabel: TextView
+    private lateinit var tvVersionBadge: TextView
     private lateinit var tvStatus: TextView
+    private lateinit var btnUpdate: MaterialButton
     private lateinit var etTextInput: EditText
 
     private val prefs by lazy { getSharedPreferences("tv_remote_prefs", Context.MODE_PRIVATE) }
@@ -41,16 +43,19 @@ class MainActivity : AppCompatActivity(), AdbClient.Listener {
 
         statusDot = findViewById(R.id.statusDot)
         tvIpLabel = findViewById(R.id.tvIpLabel)
+        tvVersionBadge = findViewById(R.id.tvVersionBadge)
         tvStatus = findViewById(R.id.tvStatus)
+        btnUpdate = findViewById(R.id.btnUpdate)
         etTextInput = findViewById(R.id.etTextInput)
 
         adbClient = AdbClient(applicationContext)
         adbClient.setListener(this)
 
         tvIpLabel.text = "$tvIp:$ADB_PORT"
+        tvVersionBadge.text = "v${AppUpdateManager.getCurrentVersionName(this)}"
 
         findViewById<View>(R.id.ipHeaderArea).setOnClickListener { showIpEditDialog() }
-        findViewById<MaterialButton>(R.id.btnUpdate).setOnClickListener {
+        btnUpdate.setOnClickListener {
             vibrate(it)
             checkForAppUpdate()
         }
@@ -111,6 +116,8 @@ class MainActivity : AppCompatActivity(), AdbClient.Listener {
             vibrate(it)
             adbClient.launchApp("com.netflix.ninja")
         }
+
+        autoCheckForUpdate()
     }
 
     override fun onStart() {
@@ -122,11 +129,13 @@ class MainActivity : AppCompatActivity(), AdbClient.Listener {
 
     override fun onStop() {
         super.onStop()
+        repeatHandler.removeCallbacksAndMessages(null)
         adbClient.disconnect()
     }
 
     override fun onDestroy() {
         super.onDestroy()
+        repeatHandler.removeCallbacksAndMessages(null)
         adbClient.setListener(null)
         adbClient.disconnect()
     }
@@ -237,6 +246,32 @@ class MainActivity : AppCompatActivity(), AdbClient.Listener {
             .show()
     }
 
+    private fun autoCheckForUpdate() {
+        lifecycleScope.launch {
+            val result = AppUpdateManager.checkForUpdate(this@MainActivity)
+            if (isFinishing || isDestroyed) return@launch
+            if (result is ApkCheckResult.Available) {
+                btnUpdate.iconTint = ColorStateList.valueOf(
+                    ContextCompat.getColor(this@MainActivity, R.color.accent_blue)
+                )
+                showUpdateAvailableDialog(result)
+            }
+        }
+    }
+
+    private fun showUpdateAvailableDialog(result: ApkCheckResult.Available) {
+        val notes = if (result.info.notes.isNotBlank()) "\n\n${result.info.notes}" else ""
+        AlertDialog.Builder(this@MainActivity)
+            .setTitle("새 버전 발견: v${result.info.versionName}")
+            .setMessage("현재 버전: v${result.currentVersionName}$notes")
+            .setPositiveButton("다운로드 및 설치") { _, _ ->
+                downloadAndInstallApk(result.info.apkUrl)
+            }
+            .setNeutralButton("URL 설정") { _, _ -> showUpdateUrlDialog() }
+            .setNegativeButton("취소", null)
+            .show()
+    }
+
     private fun checkForAppUpdate() {
         val currentVer = AppUpdateManager.getCurrentVersionName(this)
         val checkingDialog = AlertDialog.Builder(this)
@@ -253,16 +288,10 @@ class MainActivity : AppCompatActivity(), AdbClient.Listener {
 
             when (result) {
                 is ApkCheckResult.Available -> {
-                    val notes = if (result.info.notes.isNotBlank()) "\n\n${result.info.notes}" else ""
-                    AlertDialog.Builder(this@MainActivity)
-                        .setTitle("새 버전 발견: ${result.info.versionName}")
-                        .setMessage("현재 버전: v${result.currentVersionName}$notes")
-                        .setPositiveButton("다운로드 및 설치") { _, _ ->
-                            downloadAndInstallApk(result.info.apkUrl)
-                        }
-                        .setNeutralButton("URL 설정") { _, _ -> showUpdateUrlDialog() }
-                        .setNegativeButton("취소", null)
-                        .show()
+                    btnUpdate.iconTint = ColorStateList.valueOf(
+                        ContextCompat.getColor(this@MainActivity, R.color.accent_blue)
+                    )
+                    showUpdateAvailableDialog(result)
                 }
                 is ApkCheckResult.UpToDate -> {
                     AlertDialog.Builder(this@MainActivity)

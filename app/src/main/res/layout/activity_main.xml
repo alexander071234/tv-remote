@@ -4,23 +4,27 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg_root"
-    android:fillViewport="true">
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:overScrollMode="never">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:paddingHorizontal="16dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="20dp">
 
         <!-- Status & IP Header -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/bg_card"
+            android:background="@drawable/bg_card"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingHorizontal="14dp"
+            android:paddingHorizontal="12dp"
             android:paddingVertical="10dp">
 
             <View
@@ -34,22 +38,50 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
+                android:layout_marginEnd="6dp"
                 android:layout_weight="1"
                 android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/tvIpLabel"
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="192.168.0.173:5555"
-                    android:textColor="@color/text_primary"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvIpLabel"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="192.168.0.173:5555"
+                        android:textColor="@color/text_primary"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvVersionBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:background="@drawable/bg_version_badge"
+                        android:includeFontPadding="false"
+                        android:paddingHorizontal="6dp"
+                        android:paddingVertical="2dp"
+                        android:text="v1.0.2"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="10sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
 
                 <TextView
                     android:id="@+id/tvStatus"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
                     android:text="연결 준비 중..."
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
@@ -58,23 +90,33 @@
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnUpdate"
                 style="@style/RemoteButton"
-                android:layout_width="wrap_content"
-                android:layout_height="36dp"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
                 android:layout_marginEnd="6dp"
-                android:minWidth="0dp"
-                android:paddingHorizontal="10dp"
-                android:text="업데이트"
-                android:textSize="12sp" />
+                android:contentDescription="업데이트 확인"
+                android:padding="0dp"
+                app:backgroundTint="@color/bg_card_elevated"
+                app:cornerRadius="12dp"
+                app:icon="@drawable/ic_update"
+                app:iconGravity="textStart"
+                app:iconPadding="0dp"
+                app:iconSize="20dp"
+                app:iconTint="@color/icon_muted" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnReconnect"
                 style="@style/RemoteButton"
-                android:layout_width="wrap_content"
-                android:layout_height="36dp"
-                android:minWidth="0dp"
-                android:paddingHorizontal="12dp"
-                android:text="재연결"
-                android:textSize="12sp" />
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:contentDescription="TV 재연결"
+                android:padding="0dp"
+                app:backgroundTint="@color/bg_card_elevated"
+                app:cornerRadius="12dp"
+                app:icon="@drawable/ic_refresh"
+                app:iconGravity="textStart"
+                app:iconPadding="0dp"
+                app:iconSize="20dp"
+                app:iconTint="@color/icon_primary" />
         </LinearLayout>
 
         <!-- Top Utility Row: Power, Input, Mute, Settings -->
@@ -86,107 +128,154 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnPower"
-                style="@style/RemoteButton"
+                style="@style/RemoteUtilityButton"
                 android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_marginEnd="6dp"
+                android:layout_height="64dp"
+                android:layout_marginEnd="5dp"
                 android:layout_weight="1"
-                android:backgroundTint="#3B1A1F"
-                android:text="⏻ 전원"
-                android:textColor="#FCA5A5" />
+                android:backgroundTint="@color/accent_red_bg"
+                android:text="전원"
+                android:textColor="@color/accent_red_text"
+                app:icon="@drawable/ic_power"
+                app:iconTint="@color/accent_red_text"
+                app:rippleColor="@color/ripple_red"
+                app:strokeColor="@color/accent_red_border"
+                app:strokeWidth="1dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnInput"
-                style="@style/RemoteButton"
+                style="@style/RemoteUtilityButton"
                 android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_marginHorizontal="6dp"
+                android:layout_height="64dp"
+                android:layout_marginHorizontal="5dp"
                 android:layout_weight="1"
-                android:text="외부입력" />
+                android:text="외부입력"
+                app:icon="@drawable/ic_input" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnMute"
-                style="@style/RemoteButton"
+                style="@style/RemoteUtilityButton"
                 android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_marginHorizontal="6dp"
+                android:layout_height="64dp"
+                android:layout_marginHorizontal="5dp"
                 android:layout_weight="1"
-                android:text="🔇 음소거" />
+                android:text="음소거"
+                app:icon="@drawable/ic_volume_off" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSettings"
-                style="@style/RemoteButton"
+                style="@style/RemoteUtilityButton"
                 android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_marginStart="6dp"
+                android:layout_height="64dp"
+                android:layout_marginStart="5dp"
                 android:layout_weight="1"
-                android:text="⚙ 설정" />
+                android:text="설정"
+                app:icon="@drawable/ic_settings" />
         </LinearLayout>
 
         <!-- Circular D-Pad -->
         <FrameLayout
-            android:layout_width="244dp"
-            android:layout_height="244dp"
+            android:layout_width="248dp"
+            android:layout_height="248dp"
             android:layout_marginTop="20dp"
-            android:background="@drawable/bg_dpad_ring">
+            android:background="@drawable/bg_dpad_ring"
+            android:elevation="4dp">
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnUp"
                 style="@style/RemoteIconButton"
                 android:layout_width="76dp"
-                android:layout_height="60dp"
+                android:layout_height="64dp"
                 android:layout_gravity="top|center_horizontal"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="8dp"
                 android:backgroundTint="@android:color/transparent"
-                android:text="▲"
-                android:textSize="22sp" />
+                android:contentDescription="위"
+                android:padding="0dp"
+                app:cornerRadius="28dp"
+                app:icon="@drawable/ic_chevron_up"
+                app:iconGravity="textStart"
+                app:iconPadding="0dp"
+                app:iconSize="28dp"
+                app:iconTint="@color/icon_primary"
+                app:strokeWidth="0dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnDown"
                 style="@style/RemoteIconButton"
                 android:layout_width="76dp"
-                android:layout_height="60dp"
+                android:layout_height="64dp"
                 android:layout_gravity="bottom|center_horizontal"
-                android:layout_marginBottom="10dp"
+                android:layout_marginBottom="8dp"
                 android:backgroundTint="@android:color/transparent"
-                android:text="▼"
-                android:textSize="22sp" />
+                android:contentDescription="아래"
+                android:padding="0dp"
+                app:cornerRadius="28dp"
+                app:icon="@drawable/ic_chevron_down"
+                app:iconGravity="textStart"
+                app:iconPadding="0dp"
+                app:iconSize="28dp"
+                app:iconTint="@color/icon_primary"
+                app:strokeWidth="0dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnLeft"
                 style="@style/RemoteIconButton"
-                android:layout_width="60dp"
+                android:layout_width="64dp"
                 android:layout_height="76dp"
                 android:layout_gravity="start|center_vertical"
-                android:layout_marginStart="10dp"
+                android:layout_marginStart="8dp"
                 android:backgroundTint="@android:color/transparent"
-                android:text="◀"
-                android:textSize="22sp" />
+                android:contentDescription="왼쪽"
+                android:padding="0dp"
+                app:cornerRadius="28dp"
+                app:icon="@drawable/ic_chevron_left"
+                app:iconGravity="textStart"
+                app:iconPadding="0dp"
+                app:iconSize="28dp"
+                app:iconTint="@color/icon_primary"
+                app:strokeWidth="0dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnRight"
                 style="@style/RemoteIconButton"
-                android:layout_width="60dp"
+                android:layout_width="64dp"
                 android:layout_height="76dp"
                 android:layout_gravity="end|center_vertical"
-                android:layout_marginEnd="10dp"
+                android:layout_marginEnd="8dp"
                 android:backgroundTint="@android:color/transparent"
-                android:text="▶"
-                android:textSize="22sp" />
+                android:contentDescription="오른쪽"
+                android:padding="0dp"
+                app:cornerRadius="28dp"
+                app:icon="@drawable/ic_chevron_right"
+                app:iconGravity="textStart"
+                app:iconPadding="0dp"
+                app:iconSize="28dp"
+                app:iconTint="@color/icon_primary"
+                app:strokeWidth="0dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnOk"
-                android:layout_width="90dp"
-                android:layout_height="90dp"
+                android:layout_width="88dp"
+                android:layout_height="88dp"
                 android:layout_gravity="center"
-                android:background="@drawable/bg_ok_circle"
+                android:elevation="6dp"
+                android:insetLeft="0dp"
+                android:insetRight="0dp"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:padding="0dp"
                 android:text="OK"
+                android:textAllCaps="false"
                 android:textColor="@color/text_primary"
-                android:textSize="18sp"
+                android:textSize="16sp"
                 android:textStyle="bold"
-                app:backgroundTint="@color/accent_blue" />
+                app:backgroundTint="@color/accent_blue"
+                app:cornerRadius="44dp"
+                app:rippleColor="@color/ripple_blue"
+                app:strokeColor="#4D93C5FD"
+                app:strokeWidth="1dp" />
         </FrameLayout>
 
         <!-- Navigation Row: Back, Home, Menu -->
@@ -200,31 +289,49 @@
                 android:id="@+id/btnBack"
                 style="@style/RemoteButton"
                 android:layout_width="0dp"
-                android:layout_height="52dp"
-                android:layout_marginEnd="6dp"
+                android:layout_height="54dp"
+                android:layout_marginEnd="5dp"
                 android:layout_weight="1"
-                android:text="↩ 뒤로"
-                android:textSize="15sp" />
+                android:paddingHorizontal="6dp"
+                android:text="뒤로"
+                android:textSize="14sp"
+                app:icon="@drawable/ic_back"
+                app:iconGravity="textStart"
+                app:iconPadding="6dp"
+                app:iconSize="18dp"
+                app:iconTint="@color/icon_primary" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnHome"
                 style="@style/RemoteButton"
                 android:layout_width="0dp"
-                android:layout_height="52dp"
-                android:layout_marginHorizontal="6dp"
+                android:layout_height="54dp"
+                android:layout_marginHorizontal="5dp"
                 android:layout_weight="1"
-                android:text="⌂ 홈"
-                android:textSize="15sp" />
+                android:paddingHorizontal="6dp"
+                android:text="홈"
+                android:textSize="14sp"
+                app:icon="@drawable/ic_home"
+                app:iconGravity="textStart"
+                app:iconPadding="6dp"
+                app:iconSize="18dp"
+                app:iconTint="@color/icon_primary" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnMenu"
                 style="@style/RemoteButton"
                 android:layout_width="0dp"
-                android:layout_height="52dp"
-                android:layout_marginStart="6dp"
+                android:layout_height="54dp"
+                android:layout_marginStart="5dp"
                 android:layout_weight="1"
-                android:text="☰ 메뉴"
-                android:textSize="15sp" />
+                android:paddingHorizontal="6dp"
+                android:text="메뉴"
+                android:textSize="14sp"
+                app:icon="@drawable/ic_menu"
+                app:iconGravity="textStart"
+                app:iconPadding="6dp"
+                app:iconSize="18dp"
+                app:iconTint="@color/icon_primary" />
         </LinearLayout>
 
         <!-- Volume + Media + Channel Controls -->
@@ -241,7 +348,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
                 android:layout_weight="1"
-                android:background="@color/bg_card"
+                android:background="@drawable/bg_rocker"
                 android:orientation="vertical"
                 android:padding="6dp">
 
@@ -249,24 +356,39 @@
                     android:id="@+id/btnVolUp"
                     style="@style/RemoteIconButton"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:text="＋" />
+                    android:layout_height="52dp"
+                    android:contentDescription="볼륨 올리기"
+                    android:padding="0dp"
+                    app:cornerRadius="20dp"
+                    app:icon="@drawable/ic_add"
+                    app:iconGravity="textStart"
+                    app:iconPadding="0dp"
+                    app:iconSize="22dp"
+                    app:iconTint="@color/icon_primary" />
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:paddingVertical="4dp"
+                    android:paddingVertical="5dp"
                     android:text="볼륨"
                     android:textColor="@color/text_secondary"
-                    android:textSize="11sp" />
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnVolDown"
                     style="@style/RemoteIconButton"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:text="－" />
+                    android:layout_height="52dp"
+                    android:contentDescription="볼륨 내리기"
+                    android:padding="0dp"
+                    app:cornerRadius="20dp"
+                    app:icon="@drawable/ic_remove"
+                    app:iconGravity="textStart"
+                    app:iconPadding="0dp"
+                    app:iconSize="22dp"
+                    app:iconTint="@color/icon_primary" />
             </LinearLayout>
 
             <!-- Media Center Column -->
@@ -281,9 +403,16 @@
                     android:id="@+id/btnPlayPause"
                     style="@style/RemoteButton"
                     android:layout_width="match_parent"
-                    android:layout_height="54dp"
-                    android:text="⏯ 재생 / 정지"
-                    android:textSize="14sp" />
+                    android:layout_height="62dp"
+                    android:includeFontPadding="false"
+                    android:paddingVertical="6dp"
+                    android:text="재생 / 정지"
+                    android:textSize="12sp"
+                    app:icon="@drawable/ic_play_pause"
+                    app:iconGravity="textTop"
+                    app:iconPadding="4dp"
+                    app:iconSize="22dp"
+                    app:iconTint="@color/icon_primary" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -295,21 +424,31 @@
                         android:id="@+id/btnRew"
                         style="@style/RemoteButton"
                         android:layout_width="0dp"
-                        android:layout_height="48dp"
+                        android:layout_height="54dp"
                         android:layout_marginEnd="4dp"
                         android:layout_weight="1"
-                        android:text="⏪"
-                        android:textSize="16sp" />
+                        android:contentDescription="되감기"
+                        android:padding="0dp"
+                        app:icon="@drawable/ic_rewind"
+                        app:iconGravity="textStart"
+                        app:iconPadding="0dp"
+                        app:iconSize="22dp"
+                        app:iconTint="@color/icon_primary" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnFf"
                         style="@style/RemoteButton"
                         android:layout_width="0dp"
-                        android:layout_height="48dp"
+                        android:layout_height="54dp"
                         android:layout_marginStart="4dp"
                         android:layout_weight="1"
-                        android:text="⏩"
-                        android:textSize="16sp" />
+                        android:contentDescription="빨리 감기"
+                        android:padding="0dp"
+                        app:icon="@drawable/ic_fast_forward"
+                        app:iconGravity="textStart"
+                        app:iconPadding="0dp"
+                        app:iconSize="22dp"
+                        app:iconTint="@color/icon_primary" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -319,7 +458,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:layout_weight="1"
-                android:background="@color/bg_card"
+                android:background="@drawable/bg_rocker"
                 android:orientation="vertical"
                 android:padding="6dp">
 
@@ -327,24 +466,39 @@
                     android:id="@+id/btnChUp"
                     style="@style/RemoteIconButton"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:text="▲" />
+                    android:layout_height="52dp"
+                    android:contentDescription="채널 올리기"
+                    android:padding="0dp"
+                    app:cornerRadius="20dp"
+                    app:icon="@drawable/ic_chevron_up"
+                    app:iconGravity="textStart"
+                    app:iconPadding="0dp"
+                    app:iconSize="24dp"
+                    app:iconTint="@color/icon_primary" />
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:paddingVertical="4dp"
+                    android:paddingVertical="5dp"
                     android:text="채널"
                     android:textColor="@color/text_secondary"
-                    android:textSize="11sp" />
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnChDown"
                     style="@style/RemoteIconButton"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:text="▼" />
+                    android:layout_height="52dp"
+                    android:contentDescription="채널 내리기"
+                    android:padding="0dp"
+                    app:cornerRadius="20dp"
+                    app:icon="@drawable/ic_chevron_down"
+                    app:iconGravity="textStart"
+                    app:iconPadding="0dp"
+                    app:iconSize="24dp"
+                    app:iconTint="@color/icon_primary" />
             </LinearLayout>
         </LinearLayout>
 
@@ -353,24 +507,36 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:background="@color/bg_card"
+            android:background="@drawable/bg_input_bar"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="8dp">
+            android:paddingStart="12dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="6dp"
+            android:paddingBottom="6dp">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_search"
+                app:tint="@color/text_tertiary" />
 
             <EditText
                 android:id="@+id/etTextInput"
                 android:layout_width="0dp"
-                android:layout_height="42dp"
+                android:layout_height="44dp"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="6dp"
                 android:layout_weight="1"
                 android:background="@android:color/transparent"
                 android:hint="TV 검색창에 영문/숫자 입력..."
                 android:imeOptions="actionSend"
                 android:inputType="text"
-                android:paddingHorizontal="8dp"
+                android:paddingHorizontal="6dp"
                 android:singleLine="true"
                 android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_secondary"
+                android:textColorHint="@color/text_tertiary"
                 android:textSize="14sp" />
 
             <com.google.android.material.button.MaterialButton
@@ -379,10 +545,18 @@
                 android:layout_width="wrap_content"
                 android:layout_height="40dp"
                 android:backgroundTint="@color/accent_blue"
-                android:minWidth="0dp"
                 android:paddingHorizontal="14dp"
                 android:text="전송"
-                android:textSize="13sp" />
+                android:textSize="13sp"
+                android:textStyle="bold"
+                app:cornerRadius="12dp"
+                app:icon="@drawable/ic_send"
+                app:iconGravity="textEnd"
+                app:iconPadding="4dp"
+                app:iconSize="16dp"
+                app:iconTint="@color/text_primary"
+                app:rippleColor="@color/ripple_blue"
+                app:strokeWidth="0dp" />
         </LinearLayout>
 
         <!-- Quick App Launchers -->
@@ -396,31 +570,49 @@
                 android:id="@+id/btnAppYoutube"
                 style="@style/RemoteButton"
                 android:layout_width="0dp"
-                android:layout_height="44dp"
-                android:layout_marginEnd="6dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="5dp"
                 android:layout_weight="1"
+                android:backgroundTint="@color/bg_card"
                 android:text="YouTube"
-                android:textSize="12sp" />
+                android:textColor="@color/brand_youtube"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                app:cornerRadius="14dp"
+                app:strokeColor="@color/border_subtle"
+                app:strokeWidth="1dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAppSmartTube"
                 style="@style/RemoteButton"
                 android:layout_width="0dp"
-                android:layout_height="44dp"
-                android:layout_marginHorizontal="6dp"
+                android:layout_height="48dp"
+                android:layout_marginHorizontal="5dp"
                 android:layout_weight="1"
+                android:backgroundTint="@color/bg_card"
                 android:text="PeterTube"
-                android:textSize="12sp" />
+                android:textColor="@color/brand_smarttube"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                app:cornerRadius="14dp"
+                app:strokeColor="@color/border_subtle"
+                app:strokeWidth="1dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAppNetflix"
                 style="@style/RemoteButton"
                 android:layout_width="0dp"
-                android:layout_height="44dp"
-                android:layout_marginStart="6dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="5dp"
                 android:layout_weight="1"
+                android:backgroundTint="@color/bg_card"
                 android:text="Netflix"
-                android:textSize="12sp" />
+                android:textColor="@color/brand_netflix"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                app:cornerRadius="14dp"
+                app:strokeColor="@color/border_subtle"
+                app:strokeWidth="1dp" />
         </LinearLayout>
 
     </LinearLayout>

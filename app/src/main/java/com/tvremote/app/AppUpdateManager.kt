@@ -29,11 +29,17 @@ sealed class ApkCheckResult {
 object AppUpdateManager {
     private const val PREFS_NAME = "tv_remote_update_prefs"
     private const val KEY_UPDATE_URL = "update_url"
-    const val DEFAULT_UPDATE_URL = "http://192.168.0.179:8080/update.json"
+    const val DEFAULT_UPDATE_URL = "https://api.github.com/repos/alexander071234/tv-remote/releases/latest"
+    private const val LEGACY_UPDATE_URL = "http://192.168.0.179:8080/update.json"
 
     fun getUpdateUrl(context: Context): String {
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        return prefs.getString(KEY_UPDATE_URL, DEFAULT_UPDATE_URL) ?: DEFAULT_UPDATE_URL
+        val saved = prefs.getString(KEY_UPDATE_URL, DEFAULT_UPDATE_URL)?.trim().orEmpty()
+        return if (saved.isBlank() || saved == LEGACY_UPDATE_URL) {
+            DEFAULT_UPDATE_URL
+        } else {
+            saved
+        }
     }
 
     fun setUpdateUrl(context: Context, url: String) {

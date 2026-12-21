@@ -1,5 +1,5 @@
 {
-  "versionName": "1.0.1",
-  "apkUrl": "TVRemote-v1.0.1.apk",
-  "notes": "초고속 입력(약 10ms), 꾹 누르기 연속 입력, 전원 완전 종료 적용"
+  "versionName": "1.0.2",
+  "apkUrl": "TVRemote-v1.0.2.apk",
+  "notes": "다크 슬레이트 UI/UX 리디자인, Material 벡터 아이콘 적용, GitHub Releases 자동 업데이트 확인"
 }
