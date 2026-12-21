@@ -43,6 +43,35 @@ public class TvRemoteHelper {
                 } catch (Throwable t) {
                     System.err.println("ERR_KEY:" + t.getMessage());
                 }
+            } else if (line.startsWith("L ")) {
+                try {
+                    int code = Integer.parseInt(line.substring(2).trim());
+                    long downTime = SystemClock.uptimeMillis();
+                    KeyEvent down = new KeyEvent(
+                            downTime, downTime, KeyEvent.ACTION_DOWN, code, 0,
+                            0, KeyCharacterMap.VIRTUAL_KEYBOARD, 0, 0,
+                            InputDevice.SOURCE_KEYBOARD
+                    );
+                    injectInputEvent.invoke(im, down, 0);
+                    Thread.sleep(600);
+                    long repeatTime = SystemClock.uptimeMillis();
+                    KeyEvent longDown = new KeyEvent(
+                            downTime, repeatTime, KeyEvent.ACTION_DOWN, code, 1,
+                            0, KeyCharacterMap.VIRTUAL_KEYBOARD, 0, KeyEvent.FLAG_LONG_PRESS,
+                            InputDevice.SOURCE_KEYBOARD
+                    );
+                    injectInputEvent.invoke(im, longDown, 0);
+                    Thread.sleep(150);
+                    long upTime = SystemClock.uptimeMillis();
+                    KeyEvent up = new KeyEvent(
+                            downTime, upTime, KeyEvent.ACTION_UP, code, 0,
+                            0, KeyCharacterMap.VIRTUAL_KEYBOARD, 0, 0,
+                            InputDevice.SOURCE_KEYBOARD
+                    );
+                    injectInputEvent.invoke(im, up, 0);
+                } catch (Throwable t) {
+                    System.err.println("ERR_LONG:" + t.getMessage());
+                }
             } else if (line.startsWith("X ")) {
                 String cmd = line.substring(2);
                 try {

@@ -1,5 +1,5 @@
 {
-  "versionName": "1.0.3",
-  "apkUrl": "TVRemote-v1.0.3.apk",
-  "notes": "쿠팡플레이 단축키 교체, 상단 4버튼 텍스트 전용 및 모양/1줄 정렬 개선, 재생/정지 텍스트 전용"
+  "versionName": "1.0.4",
+  "apkUrl": "TVRemote-v1.0.4.apk",
+  "notes": "전원 버튼 완전 종료 시 재부팅되는 현상 수정 (TV 공식 종료 팝업 L 26 → 자동 확인 K 23)"
 }
