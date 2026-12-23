@@ -1,5 +1,5 @@
 {
-  "versionName": "1.0.7",
-  "apkUrl": "TVRemote-v1.0.7.apk",
-  "notes": "한 손 조작 편의 개선: D-Pad 방향키와 하단 내비게이션(뒤로/홈/메뉴)을 중하단 엄지 영역으로 이동"
+  "versionName": "1.0.8",
+  "apkUrl": "TVRemote-v1.0.8.apk",
+  "notes": "PeterTube 패키지명 수정(org.smarttube.petertube), 단축키 초고속 실행(monkey 제거 → am start -n), 실행 토스트 피드백 추가"
 }

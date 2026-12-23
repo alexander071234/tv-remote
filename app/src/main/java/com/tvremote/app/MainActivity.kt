@@ -106,15 +106,15 @@ class MainActivity : AppCompatActivity(), AdbClient.Listener {
         // Quick App Launchers
         findViewById<MaterialButton>(R.id.btnAppYoutube).setOnClickListener {
             vibrate(it)
-            adbClient.launchApp("com.coupang.mobile.play")
+            launchQuickApp("쿠팡플레이", "com.coupang.mobile.play", "com.coupang.mobile.play/com.coupang.play.features.provision.ProvisioningActivity")
         }
         findViewById<MaterialButton>(R.id.btnAppSmartTube).setOnClickListener {
             vibrate(it)
-            adbClient.launchApp("com.teamsmart.videomanager.tv")
+            launchQuickApp("PeterTube", "org.smarttube.petertube", "org.smarttube.petertube/com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity")
         }
         findViewById<MaterialButton>(R.id.btnAppNetflix).setOnClickListener {
             vibrate(it)
-            adbClient.launchApp("com.netflix.ninja")
+            launchQuickApp("Netflix", "com.netflix.ninja", "com.netflix.ninja/.MainActivity")
         }
 
         autoCheckForUpdate()
@@ -208,6 +208,16 @@ class MainActivity : AppCompatActivity(), AdbClient.Listener {
             }
             .setNegativeButton("취소", null)
             .show()
+    }
+
+    private fun launchQuickApp(label: String, packageName: String, component: String) {
+        if (!adbClient.isConnected()) {
+            Toast.makeText(this, "TV에 연결 중입니다. 잠시 후 다시 눌러주세요.", Toast.LENGTH_SHORT).show()
+            adbClient.connect(tvIp, ADB_PORT)
+            return
+        }
+        adbClient.launchApp(packageName, component)
+        Toast.makeText(this, "$label 실행 중...", Toast.LENGTH_SHORT).show()
     }
 
     private fun submitTextInput() {

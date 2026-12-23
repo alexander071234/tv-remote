@@ -227,9 +227,14 @@ class AdbClient(private val context: Context) {
         commandQueue.offer("X input text '$escaped'")
     }
 
-    fun launchApp(packageName: String) {
+    fun launchApp(packageName: String, component: String? = null) {
         if (!isConnected()) return
-        commandQueue.offer("X monkey -p $packageName -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1")
+        val cmd = if (!component.isNullOrBlank()) {
+            "am start -n $component >/dev/null 2>&1 || am start -a android.intent.action.MAIN -c android.intent.category.LEANBACK_LAUNCHER -n \$(cmd package resolve-activity --brief -c android.intent.category.LEANBACK_LAUNCHER $packageName | tail -n 1) >/dev/null 2>&1"
+        } else {
+            "am start -a android.intent.action.MAIN -c android.intent.category.LEANBACK_LAUNCHER -n \$(cmd package resolve-activity --brief -c android.intent.category.LEANBACK_LAUNCHER $packageName | tail -n 1) >/dev/null 2>&1"
+        }
+        commandQueue.offer("X $cmd")
     }
 
     private fun closeSocketQuietly() {
