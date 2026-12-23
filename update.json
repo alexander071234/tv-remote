@@ -1,5 +1,5 @@
 {
-  "versionName": "1.0.5",
-  "apkUrl": "TVRemote-v1.0.5.apk",
-  "notes": "SD 리모컨 앱 아이콘 적용 및 전원 자동 확인 타이밍 개선(POWEROFF: 팝업 후 1.5초 뒤 자동 OK)"
+  "versionName": "1.0.6",
+  "apkUrl": "TVRemote-v1.0.6.apk",
+  "notes": "안 A 디자인 적용: 전원/음소거/설정 원형 아이콘 버튼, 외부입력 알약형 버튼, 거실 TV 헤더, 재생/정지 캡슐형, OK 블루 링, 앱 단축키 브랜드 테두리"
 }

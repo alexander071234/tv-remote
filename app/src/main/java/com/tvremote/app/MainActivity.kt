@@ -51,7 +51,7 @@ class MainActivity : AppCompatActivity(), AdbClient.Listener {
         adbClient = AdbClient(applicationContext)
         adbClient.setListener(this)
 
-        tvIpLabel.text = "$tvIp:$ADB_PORT"
+        tvIpLabel.text = "거실 TV"
         tvVersionBadge.text = "v${AppUpdateManager.getCurrentVersionName(this)}"
 
         findViewById<View>(R.id.ipHeaderArea).setOnClickListener { showIpEditDialog() }
@@ -238,7 +238,7 @@ class MainActivity : AppCompatActivity(), AdbClient.Listener {
                 val newIp = input.text.toString().trim()
                 if (newIp.isNotEmpty()) {
                     tvIp = newIp
-                    tvIpLabel.text = "$tvIp:$ADB_PORT"
+                    tvIpLabel.text = "거실 TV"
                     adbClient.connect(tvIp, ADB_PORT)
                 }
             }
