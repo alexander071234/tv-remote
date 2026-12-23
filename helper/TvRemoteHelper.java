@@ -62,10 +62,12 @@ public class TvRemoteHelper {
                 }
             } else if (line.equals("POWEROFF")) {
                 try {
-                    // Long-press POWER (26) to open native TV shutdown dialog,
-                    // wait for dialog to finish animating & gain focus, then press OK (23).
+                    // Return to HOME first so video/fullscreen apps don't steal focus
+                    // or delay the native shutdown dialog.
+                    tapKey(im, injectInputEvent, 3);
+                    Thread.sleep(1000);
                     longPressKey(im, injectInputEvent, 26);
-                    Thread.sleep(1500);
+                    Thread.sleep(1800);
                     tapKey(im, injectInputEvent, 23);
                 } catch (Throwable t) {
                     System.err.println("ERR_POWEROFF:" + t.getMessage());

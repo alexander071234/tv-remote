@@ -1,5 +1,5 @@
 {
-  "versionName": "1.0.8",
-  "apkUrl": "TVRemote-v1.0.8.apk",
-  "notes": "PeterTube 패키지명 수정(org.smarttube.petertube), 단축키 초고속 실행(monkey 제거 → am start -n), 실행 토스트 피드백 추가"
+  "versionName": "1.0.9",
+  "apkUrl": "TVRemote-v1.0.9.apk",
+  "notes": "앱 실행 중 전원 종료 오류 수정: HOME 이동 후 종료 팝업 호출 및 대기 시간 여유 확보(1.8초)"
 }

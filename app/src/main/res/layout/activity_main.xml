@@ -69,7 +69,7 @@
                         android:includeFontPadding="false"
                         android:paddingHorizontal="6dp"
                         android:paddingVertical="2dp"
-                        android:text="v1.0.8"
+                        android:text="v1.0.9"
                         android:textColor="@color/text_secondary"
                         android:textSize="10sp"
                         android:textStyle="bold" />
