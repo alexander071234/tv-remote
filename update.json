@@ -1,5 +1,5 @@
 {
-  "versionName": "1.0.9",
-  "apkUrl": "TVRemote-v1.0.9.apk",
-  "notes": "앱 실행 중 전원 종료 오류 수정: HOME 이동 후 종료 팝업 호출 및 대기 시간 여유 확보(1.8초)"
+  "versionName": "1.0.10",
+  "apkUrl": "TVRemote-v1.0.10.apk",
+  "notes": "system_server 크래시 재부팅 해결: HOME(3) 선행 입력 제거, 전원 버튼 시 TV 공식 종료 팝업만 호출 후 사용자가 OK로 안전하게 종료"
 }

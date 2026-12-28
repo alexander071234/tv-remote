@@ -199,15 +199,8 @@ class MainActivity : AppCompatActivity(), AdbClient.Listener {
             adbClient.connect(tvIp, ADB_PORT)
             return
         }
-        AlertDialog.Builder(this)
-            .setTitle("TV 전원 끄기")
-            .setMessage("TV 전원을 완전히 종료할까요?")
-            .setPositiveButton("전원 끄기") { _, _ ->
-                adbClient.shutdownTv()
-                Toast.makeText(this, "TV 종료 명령을 보냈습니다.", Toast.LENGTH_SHORT).show()
-            }
-            .setNegativeButton("취소", null)
-            .show()
+        adbClient.shutdownTv()
+        Toast.makeText(this, "TV 화면에서 확인(OK)을 눌러 종료하세요.", Toast.LENGTH_SHORT).show()
     }
 
     private fun launchQuickApp(label: String, packageName: String, component: String) {

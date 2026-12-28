@@ -62,13 +62,10 @@ public class TvRemoteHelper {
                 }
             } else if (line.equals("POWEROFF")) {
                 try {
-                    // Return to HOME first so video/fullscreen apps don't steal focus
-                    // or delay the native shutdown dialog.
-                    tapKey(im, injectInputEvent, 3);
-                    Thread.sleep(1000);
+                    // Option A: Only open TV's native shutdown dialog (long-press POWER).
+                    // Never send HOME(3) here — it triggers CLOSE_SYSTEM_DIALOGS which crashes
+                    // system_server via ShutdownThread$CloseDialogReceiver NPE on this firmware.
                     longPressKey(im, injectInputEvent, 26);
-                    Thread.sleep(1800);
-                    tapKey(im, injectInputEvent, 23);
                 } catch (Throwable t) {
                     System.err.println("ERR_POWEROFF:" + t.getMessage());
                 }
