@@ -193,12 +193,17 @@ class MainActivity : AppCompatActivity(), AdbClient.Listener {
         }
     }
 
+    private var lastPowerClickMs = 0L
+
     private fun confirmShutdownTv() {
         if (!adbClient.isConnected()) {
             Toast.makeText(this, "TV에 먼저 연결해주세요.", Toast.LENGTH_SHORT).show()
             adbClient.connect(tvIp, ADB_PORT)
             return
         }
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (now - lastPowerClickMs < 2000L) return
+        lastPowerClickMs = now
         adbClient.shutdownTv()
         Toast.makeText(this, "TV 화면에서 확인(OK)을 눌러 종료하세요.", Toast.LENGTH_SHORT).show()
     }

@@ -26,11 +26,13 @@ public class TvRemoteHelper {
     }
 
     private static void longPressKey(InputManager im, Method inject, int code) throws Exception {
+        // Send a pure physical-like hold (ACTION_DOWN -> 800ms -> ACTION_UP).
+        // Do NOT manually inject a second ACTION_DOWN with FLAG_LONG_PRESS:
+        // PhoneWindowManager fires its own 500ms long-press timer, so a second
+        // event triggers ShutdownThread twice and crashes system_server on this firmware.
         long downTime = SystemClock.uptimeMillis();
         injectKey(im, inject, KeyEvent.ACTION_DOWN, downTime, downTime, code, 0, 0);
-        Thread.sleep(650);
-        injectKey(im, inject, KeyEvent.ACTION_DOWN, downTime, SystemClock.uptimeMillis(), code, 1, KeyEvent.FLAG_LONG_PRESS);
-        Thread.sleep(150);
+        Thread.sleep(800);
         injectKey(im, inject, KeyEvent.ACTION_UP, downTime, SystemClock.uptimeMillis(), code, 0, 0);
     }
 
